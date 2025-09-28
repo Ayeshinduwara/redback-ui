@@ -55,4 +55,5 @@ const ImageSlider: FC<ImageSliderProps> = ({ images, size }:ImageSliderProps ) =
 	);
 };
 
+export { ImageSlider };
 export default ImageSlider;

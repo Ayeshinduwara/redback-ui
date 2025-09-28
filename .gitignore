@@ -28,3 +28,7 @@ storybook-static
 
 # Jest coverage
 coverage
+
+# Task management files
+task.md
+
