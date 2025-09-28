@@ -22,3 +22,7 @@ export const renderWithDeps = (component: ReactNode, deps: Injectable[] = []) =>
 	);
 };
 
+export const renderWithTheme = (component: ReactNode) => {
+	return renderWithDeps(component);
+};
+
