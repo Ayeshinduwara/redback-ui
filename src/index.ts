@@ -3,6 +3,7 @@ export * from './themes';
 export * from './components/Accordion/Accordion';
 export * from './components/Alert/Alert';
 export * from './components/Button/Button';
+export * from './components/Card/Card';
 export * from './components/Footer/Footer';
 export * from './components/ImageSlider/ImageSlider';
 export * from './components/Input/Input';
