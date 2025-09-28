@@ -5,6 +5,7 @@ export * from './components/Alert/Alert';
 export * from './components/Button/Button';
 export * from './components/Footer/Footer';
 export * from './components/ImageSlider/ImageSlider';
+export * from './components/Input/Input';
 export * from './components/Label/Label';
 export * from './components/LinkButton/LinkButton';
 export * from './components/MarkdownContent/MarkdownContent';
