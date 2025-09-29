@@ -24,7 +24,7 @@ type SkeletonContainerProps = {
   'data-testid'?: string;
 };
 
-export const Skeleton: FC<SkeletonProps> = ({
+const SkeletonBase: FC<SkeletonProps> = ({
   width = '100%',
   height = '20px',
   borderRadius = '4px',
@@ -78,6 +78,13 @@ export const SkeletonContainer: FC<SkeletonContainerProps> = ({
     </StyledSkeletonContainer>
   );
 };
+
+type SkeletonComponent = FC<SkeletonProps> & {
+  Text: FC<SkeletonTextProps>;
+  Container: FC<SkeletonContainerProps>;
+};
+
+export const Skeleton = SkeletonBase as unknown as SkeletonComponent;
 
 // Attach sub-components to Skeleton
 Skeleton.Text = SkeletonText;

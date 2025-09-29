@@ -15,54 +15,54 @@ type CardProps = {
   'data-testid'?: string;
 };
 
-export const Card: FC<CardProps> = forwardRef<HTMLDivElement, CardProps>(({
-  children,
-  variant = 'elevated',
-  hoverable = false,
-  clickable = false,
-  onClick,
-  loading = false,
-  selected = false,
-  className,
-  'data-testid': dataTestId = 'Card',
+const CardBase = forwardRef<HTMLDivElement, CardProps>(({
+	children,
+	variant = 'elevated',
+	hoverable = false,
+	clickable = false,
+	onClick,
+	loading = false,
+	selected = false,
+	className,
+	'data-testid': dataTestId = 'Card',
 }, ref) => {
-  const handleClick = useCallback(() => {
-    if (clickable && onClick && !loading) {
-      onClick();
-    }
-  }, [clickable, onClick, loading]);
+	const handleClick = useCallback(() => {
+		if (clickable && onClick && !loading) {
+			onClick();
+		}
+	}, [clickable, onClick, loading]);
 
-  const handleKeyDown = useCallback((e: React.KeyboardEvent) => {
-    if (clickable && (e.key === 'Enter' || e.key === ' ')) {
-      e.preventDefault();
-      handleClick();
-    }
-  }, [clickable, handleClick]);
+	const handleKeyDown = useCallback((e: React.KeyboardEvent) => {
+		if (clickable && (e.key === 'Enter' || e.key === ' ')) {
+			e.preventDefault();
+			handleClick();
+		}
+	}, [clickable, handleClick]);
 
-  return (
-    <StyledCard
-      ref={ref}
-      $variant={variant}
-      $hoverable={hoverable}
-      $clickable={clickable}
-      $loading={loading}
-      $selected={selected}
-      onClick={handleClick}
-      onKeyDown={handleKeyDown}
-      className={className}
-      data-testid={dataTestId}
-      role={clickable ? 'button' : undefined}
-      tabIndex={clickable ? 0 : undefined}
-      aria-pressed={clickable ? selected : undefined}
-    >
-      {loading && (
-        <div className="card-loading-overlay" data-testid="card-loading">
-          <div className="card-loading-spinner" />
-        </div>
-      )}
-      {children}
-    </StyledCard>
-  );
+	return (
+		<StyledCard
+			ref={ref}
+			$variant={variant}
+			$hoverable={hoverable}
+			$clickable={clickable}
+			$loading={loading}
+			$selected={selected}
+			onClick={handleClick}
+			onKeyDown={handleKeyDown}
+			className={className}
+			data-testid={dataTestId}
+			role={clickable ? 'button' : undefined}
+			tabIndex={clickable ? 0 : undefined}
+			aria-pressed={clickable ? selected : undefined}
+		>
+			{loading && (
+				<div className="card-loading-overlay" data-testid="card-loading">
+					<div className="card-loading-spinner" />
+				</div>
+			)}
+			{children}
+		</StyledCard>
+	);
 });
 
 // Sub-components
@@ -73,13 +73,13 @@ type CardHeaderProps = {
 };
 
 export const CardHeader: FC<CardHeaderProps> = ({
-  children,
-  className,
-  'data-testid': dataTestId = 'CardHeader',
+	children,
+	className,
+	'data-testid': dataTestId = 'CardHeader',
 }) => (
-  <div className={`card-header ${className || ''}`} data-testid={dataTestId}>
-    {children}
-  </div>
+	<div className={`card-header ${className || ''}`} data-testid={dataTestId}>
+		{children}
+	</div>
 );
 
 type CardBodyProps = {
@@ -89,13 +89,13 @@ type CardBodyProps = {
 };
 
 export const CardBody: FC<CardBodyProps> = ({
-  children,
-  className,
-  'data-testid': dataTestId = 'CardBody',
+	children,
+	className,
+	'data-testid': dataTestId = 'CardBody',
 }) => (
-  <div className={`card-body ${className || ''}`} data-testid={dataTestId}>
-    {children}
-  </div>
+	<div className={`card-body ${className || ''}`} data-testid={dataTestId}>
+		{children}
+	</div>
 );
 
 type CardFooterProps = {
@@ -105,13 +105,13 @@ type CardFooterProps = {
 };
 
 export const CardFooter: FC<CardFooterProps> = ({
-  children,
-  className,
-  'data-testid': dataTestId = 'CardFooter',
+	children,
+	className,
+	'data-testid': dataTestId = 'CardFooter',
 }) => (
-  <div className={`card-footer ${className || ''}`} data-testid={dataTestId}>
-    {children}
-  </div>
+	<div className={`card-footer ${className || ''}`} data-testid={dataTestId}>
+		{children}
+	</div>
 );
 
 type CardTitleProps = {
@@ -121,13 +121,13 @@ type CardTitleProps = {
 };
 
 export const CardTitle: FC<CardTitleProps> = ({
-  children,
-  className,
-  'data-testid': dataTestId = 'CardTitle',
+	children,
+	className,
+	'data-testid': dataTestId = 'CardTitle',
 }) => (
-  <h3 className={`card-title ${className || ''}`} data-testid={dataTestId}>
-    {children}
-  </h3>
+	<h3 className={`card-title ${className || ''}`} data-testid={dataTestId}>
+		{children}
+	</h3>
 );
 
 type CardSubtitleProps = {
@@ -137,13 +137,13 @@ type CardSubtitleProps = {
 };
 
 export const CardSubtitle: FC<CardSubtitleProps> = ({
-  children,
-  className,
-  'data-testid': dataTestId = 'CardSubtitle',
+	children,
+	className,
+	'data-testid': dataTestId = 'CardSubtitle',
 }) => (
-  <p className={`card-subtitle ${className || ''}`} data-testid={dataTestId}>
-    {children}
-  </p>
+	<p className={`card-subtitle ${className || ''}`} data-testid={dataTestId}>
+		{children}
+	</p>
 );
 
 type CardActionsProps = {
@@ -153,13 +153,13 @@ type CardActionsProps = {
 };
 
 export const CardActions: FC<CardActionsProps> = ({
-  children,
-  className,
-  'data-testid': dataTestId = 'CardActions',
+	children,
+	className,
+	'data-testid': dataTestId = 'CardActions',
 }) => (
-  <div className={`card-actions ${className || ''}`} data-testid={dataTestId}>
-    {children}
-  </div>
+	<div className={`card-actions ${className || ''}`} data-testid={dataTestId}>
+		{children}
+	</div>
 );
 
 type CardImageProps = {
@@ -170,18 +170,30 @@ type CardImageProps = {
 };
 
 export const CardImage: FC<CardImageProps> = ({
-  src,
-  alt,
-  className,
-  'data-testid': dataTestId = 'CardImage',
+	src,
+	alt,
+	className,
+	'data-testid': dataTestId = 'CardImage',
 }) => (
-  <img
-    src={src}
-    alt={alt}
-    className={`card-image ${className || ''}`}
-    data-testid={dataTestId}
-  />
+	<img
+		src={src}
+		alt={alt}
+		className={`card-image ${className || ''}`}
+		data-testid={dataTestId}
+	/>
 );
+
+type CardComponent = FC<CardProps> & {
+  Header: FC<CardHeaderProps>;
+  Body: FC<CardBodyProps>;
+  Footer: FC<CardFooterProps>;
+  Title: FC<CardTitleProps>;
+  Subtitle: FC<CardSubtitleProps>;
+  Actions: FC<CardActionsProps>;
+  Image: FC<CardImageProps>;
+};
+
+export const Card = CardBase as unknown as CardComponent;
 
 // Attach sub-components to Card
 Card.Header = CardHeader;

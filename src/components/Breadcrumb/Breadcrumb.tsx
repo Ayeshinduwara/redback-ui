@@ -60,7 +60,7 @@ type BreadcrumbProps = {
 	'data-testid'?: string;
 };
 
-export const Breadcrumb: FC<BreadcrumbProps> = ({
+const BreadcrumbBase: FC<BreadcrumbProps> = ({
 	children,
 	separator = '/',
 	className,
@@ -88,6 +88,12 @@ export const Breadcrumb: FC<BreadcrumbProps> = ({
 		</nav>
 	);
 };
+
+type BreadcrumbComponent = FC<BreadcrumbProps> & {
+	Item: FC<BreadcrumbItemProps>;
+};
+
+export const Breadcrumb = BreadcrumbBase as unknown as BreadcrumbComponent;
 
 // Attach sub-component to Breadcrumb
 Breadcrumb.Item = BreadcrumbItem;

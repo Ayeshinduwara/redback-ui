@@ -1,6 +1,6 @@
 import React, { FC, ReactNode, useEffect, useRef, useCallback } from 'react';
 import { createPortal } from 'react-dom';
-import { StyledModal, StyledModalOverlay, StyledModalContent } from './Modal.style';
+import { StyledModalOverlay, StyledModalContent } from './Modal.style';
 
 type ModalSize = 'sm' | 'md' | 'lg' | 'fullscreen';
 
@@ -15,7 +15,7 @@ type ModalProps = {
 	'data-testid'?: string;
 };
 
-export const Modal: FC<ModalProps> = ({
+const ModalBase: FC<ModalProps> = ({
 	isOpen,
 	onClose,
 	size = 'md',
@@ -210,6 +210,15 @@ export const ModalTitle: FC<ModalTitleProps> = ({
 		{children}
 	</h2>
 );
+
+type ModalComponent = FC<ModalProps> & {
+	Header: FC<ModalHeaderProps>;
+	Body: FC<ModalBodyProps>;
+	Footer: FC<ModalFooterProps>;
+	Title: FC<ModalTitleProps>;
+};
+
+export const Modal = ModalBase as unknown as ModalComponent;
 
 // Attach sub-components to Modal
 Modal.Header = ModalHeader;

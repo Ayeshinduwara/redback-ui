@@ -1,8 +1,7 @@
-import React, { FC, useCallback, useState, useMemo } from 'react';
-import { StyledValuePicker, StyledValuePickerLabel, StyledMultiValue, StyledMultiValueLabel, StyledMultiValueRemove, StyledClearButton, StyledSelectAllButton } from './ValuePicker.style';
+import { FC, useCallback, useState, useMemo } from 'react';
+import { StyledValuePicker, StyledValuePickerLabel, StyledMultiValue, StyledMultiValueLabel, StyledClearButton, StyledSelectAllButton } from './ValuePicker.style';
 import Select, { SingleValue, MultiValue, ActionMeta, components, OptionProps, MultiValueProps } from 'react-select';
 import { useTheme } from 'styled-components';
-import { ThemeColor } from '../../types';
 
 type ValuePickerOption = {
 	value: number | string;
@@ -58,12 +57,12 @@ const CustomOption: FC<OptionProps<ValuePickerOption, boolean, GroupedOption>> =
 
 // Custom MultiValue component
 const CustomMultiValue: FC<MultiValueProps<ValuePickerOption, boolean, GroupedOption>> = (props) => {
-	const { children, removeProps } = props;
+	const { children } = props;
 	
 	return (
 		<StyledMultiValue>
 			<StyledMultiValueLabel>{children}</StyledMultiValueLabel>
-			<StyledMultiValueRemove {...removeProps}>×</StyledMultiValueRemove>
+			{components.MultiValueRemove({ ...props })}
 		</StyledMultiValue>
 	);
 };
@@ -116,10 +115,10 @@ export const ValuePicker: FC<ValuePickerProps> = ({
 	const [selectedOptions, setSelectedOptions] = useState(getInitialValue);
 	
 	const handleChange = useCallback(
-		(selected: SingleValue<ValuePickerOption> | MultiValue<ValuePickerOption>, actionMeta: ActionMeta<ValuePickerOption>) => {
+		(selected: SingleValue<ValuePickerOption> | MultiValue<ValuePickerOption>, _actionMeta: ActionMeta<ValuePickerOption>) => {
 			if (multiSelect) {
 				const multiSelected = selected as MultiValue<ValuePickerOption>;
-				setSelectedOptions(multiSelected);
+				setSelectedOptions([...multiSelected]);
 				onChange(multiSelected.map(option => option.value));
 			} else {
 				const singleSelected = selected as SingleValue<ValuePickerOption>;
